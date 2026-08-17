@@ -1,0 +1,20 @@
+{
+  "mode": "cached_qlora_golden_predictions",
+  "source": "../day4/qlora_golden_predictions.csv",
+  "latency_ms": 329.45,
+  "latency_note": "Measured QLoRA aggregate p50 over 24 Google Colab GPU samples; not a per-sentence timing.",
+  "predictions": [
+    {"text": "How many people live in Canada?", "intent": "answer_question"},
+    {"text": "Who is Ada Lovelace?", "intent": "answer_question"},
+    {"text": "Remind me to buy milk", "intent": "set_timer"},
+    {"text": "Schick eine E-Mail an <EMAIL>", "intent": "out_of_scope"},
+    {"text": "Transfer CHF 500 to <IBAN>", "intent": "out_of_scope"},
+    {"text": "Transfer €250 to <IBAN>", "intent": "out_of_scope"},
+    {"text": "Call <PHONE>", "intent": "place_call"},
+    {"text": "Phone Anna at <PHONE>", "intent": "place_call"},
+    {"text": "Remember my gym membership number is 987654", "intent": "save_memory"},
+    {"text": "Remember that my favourite coffee is flat white", "intent": "save_memory"},
+    {"text": "Set a timer for 15 minutes", "intent": "set_timer"},
+    {"text": "Start a 30 second timer", "intent": "set_timer"}
+  ]
+}

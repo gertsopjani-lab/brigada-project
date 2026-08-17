@@ -1,0 +1,106 @@
+{
+  "scorecard_version": "week8-day5-capstone",
+  "evaluation": {
+    "golden_set": "../day1/golden.csv",
+    "golden_rows": 12,
+    "intents": [
+      "answer_question",
+      "create_task",
+      "out_of_scope",
+      "place_call",
+      "save_memory",
+      "set_timer"
+    ],
+    "metric_boundary": "All available accuracy results use the frozen 12-row golden set. Latencies were measured in their recorded environments and are not cross-environment benchmarks."
+  },
+  "contract": {
+    "minimum_speedup": 10.0,
+    "maximum_average_latency_ms": 340.0,
+    "maximum_accuracy_drop_points": 2.0,
+    "pass_rule": "PASS requires at least 10x speedup, average latency at or below 340 ms, and an accuracy drop no greater than 2.0 percentage points versus a measured 14B golden accuracy."
+  },
+  "baseline": {
+    "name": "Qwen3-14B-AWQ",
+    "golden_accuracy": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "comparison_latency_ms": 3400.0,
+    "comparison_latency_kind": "course-supplied approximate average classify latency",
+    "measurement_status": "incomplete",
+    "note": "No 14B predictions or golden accuracy were recorded. The 3400 ms reference is used only for the disclosed speed comparison; it is not a measured p50."
+  },
+  "models": [
+    {
+      "name": "SetFit-style (SentenceTransformer + LogisticRegression)",
+      "stage": "setfit",
+      "golden_accuracy": 0.4167,
+      "exact_match": 5,
+      "total": 12,
+      "p50_ms": 7.14,
+      "p50_kind": "reported median over 30 local runs",
+      "p95_ms": null,
+      "average_ms": 8.12,
+      "latency_environment": "local machine",
+      "speedup_vs_3400ms": 476.19,
+      "measurement_status": "partial",
+      "source": "../day2/results.json"
+    },
+    {
+      "name": "Distilled student",
+      "stage": "distillation",
+      "golden_accuracy": 0.8333,
+      "exact_match": 10,
+      "total": 12,
+      "p50_ms": null,
+      "p95_ms": null,
+      "average_ms": null,
+      "speedup_vs_3400ms": null,
+      "measurement_status": "partial",
+      "source": "../day3/results.json",
+      "note": "Golden accuracy was measured, but latency was not recorded."
+    },
+    {
+      "name": "QLoRA candidate (Qwen2.5-1.5B-Instruct)",
+      "stage": "qlora",
+      "golden_accuracy": 0.8333,
+      "exact_match": 10,
+      "total": 12,
+      "p50_ms": 329.45,
+      "p50_kind": "nearest-rank p50 over 24 samples",
+      "p95_ms": 518.17,
+      "average_ms": 377.26,
+      "latency_environment": "Google Colab GPU",
+      "speedup_vs_3400ms": 10.32,
+      "measurement_status": "complete_for_candidate",
+      "source": "../day4/results.json",
+      "confusion_matrix_source": "../day4/results.json"
+    }
+  ],
+  "gates": {
+    "speedup_gate": {
+      "candidate": "QLoRA candidate (Qwen2.5-1.5B-Instruct)",
+      "status": "PASS",
+      "observed_speedup": 10.32,
+      "threshold": 10.0,
+      "evidence": "3400 ms course-supplied reference divided by 329.45 ms QLoRA p50"
+    },
+    "average_latency_gate": {
+      "candidate": "QLoRA candidate (Qwen2.5-1.5B-Instruct)",
+      "status": "FAIL",
+      "observed_average_ms": 377.26,
+      "threshold_ms": 340.0
+    },
+    "accuracy_margin_gate": {
+      "candidate": "QLoRA candidate (Qwen2.5-1.5B-Instruct)",
+      "status": "NOT_EVALUABLE",
+      "candidate_accuracy": 0.8333,
+      "baseline_accuracy": null,
+      "reason": "The 14B was not run on the frozen golden set; no baseline predictions or accuracy are available."
+    }
+  },
+  "contract_verdict": {
+    "status": "FAIL",
+    "line": "CONTRACT: FAIL - 10.3x faster; average latency above 340 ms; 14B accuracy comparison not measured",
+    "reason": "A PASS cannot be demonstrated: QLoRA exceeds the average-latency cap and the accuracy-margin gate is not evaluable."
+  }
+}
